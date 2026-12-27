@@ -25,11 +25,11 @@
 #ov button{position:absolute;right:max(16px,4vw);bottom:max(20px,env(safe-area-inset-bottom));z-index:9;min-height:44px;padding:0 20px;border-radius:99px;font:600 15px/1 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.5);border:1.5px solid rgba(255,255,255,.55);cursor:pointer}
 #ov{--f:#FBEFF2}#ov .ti{position:absolute;inset:0;display:grid;place-content:center;font:400 clamp(60px,11vw,170px)/1.1 "Gilda Display",Georgia,serif;letter-spacing:-.01em;color:#8E2F63}#ov .lg{position:absolute;left:50%;top:50%;width:min(70vh,88vw);height:auto;max-width:none;opacity:0}#ov button{color:#3B2230;background:rgba(255,255,255,.75);border-color:rgba(59,34,48,.4)}#ov.sansgl{background:var(--f)}
 </style>
-<script>/* ouverture : à l'arrivée, une fois par semaine (ou en rechargeant) ; jamais dans un cadre, sur ancre, en retour arrière ou si animations réduites */
+<script>/* ouverture : à l'arrivée, une fois par visite (ou en rechargeant) ; jamais dans un cadre, sur ancre, en retour arrière ou si animations réduites */
 try{(function(){var D=document.documentElement,h=0,nv=(performance.getEntriesByType('navigation')[0]||{}).type,k=navigator.connection||{};try{h=document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
-if(window.top!==window||matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||nv==='back_forward'||(h&&nv!=='reload')||k.saveData||/2g|3g/.test(k.effectiveType||'')||navigator.webdriver&&!window.__fxTest)return;
-try{if(nv!=='reload'&&Date.now()-(+localStorage.getItem('ouv-vu')||0)<6048e5)return;localStorage.setItem('ouv-vu',Date.now())}catch(e){}
-D.classList.add('ouv');setTimeout(function(){if(!window.__ov){D.classList.remove('ouv');try{localStorage.removeItem('ouv-vu')}catch(e){}}},4000)})()}catch(e){}</script>
+if(window.top!==window||matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||nv==='back_forward'||(h&&nv!=='reload')||k.saveData||/2g/.test(k.effectiveType||'')||navigator.webdriver&&!window.__fxTest)return;
+try{if(nv!=='reload'&&Date.now()-(+sessionStorage.getItem('ouv-vu')||0)<18e5)return;sessionStorage.setItem('ouv-vu',Date.now())}catch(e){}
+D.classList.add('ouv');setTimeout(function(){if(!window.__ov){D.classList.remove('ouv');try{sessionStorage.removeItem('ouv-vu')}catch(e){}}},4000)})()}catch(e){}</script>
 </head>
 <body>
 <div id="ov"><div aria-hidden="true"><canvas></canvas><p class="ti">Respirez.</p><img fetchpriority="high" class="lg" src="/assets/img/logo.webp" alt=""></div><button type="button">Passer</button></div><script src="/assets/js/ouverture.v2.js" async fetchpriority="high"></script>
