@@ -21,5 +21,6 @@ const h=$('.ti'),m=mots(h),L=$('.lg'),F=3;return{dur:F+1.3,frame(t){leve(m,t-.25
 const go=()=>{if(fini)return;let S;try{S=scene()}catch(e){console.warn('ouverture',e);return fin()}
  if('scrollRestoration' in history){history.scrollRestoration='manual';scrollTo({top:0,behavior:'instant'});addEventListener('pagehide',()=>history.scrollRestoration='auto')}
  let t0=0,av=0,lent=0;const bt=$('button'),B=n=>{if(fini)return;if(!t0)t0=av=n;const e=n-av;av=n;if(e>250)t0+=e-16;else if(e>32&&++lent===5&&red){lent=0;red()}const t=(n-t0)/1000;if(t>=S.dur)return fin();S.frame(t);bt.style.opacity=1-seg(t,S.dur-1,S.dur-.7);O.classList.add('pret');requestAnimationFrame(B)};requestAnimationFrame(B)};
-const pret=()=>{const im=$$('img').map(i=>i.decode?i.decode():Promise.resolve()),z=setTimeout(fin,2500);Promise.all(im).then(()=>{clearTimeout(z);go()},()=>{clearTimeout(z);fin()})};
+/* on part dès la première photo ; les suivantes arrivent pendant ce temps. Trop lent : la page s'affiche, et l'ouverture jouera à la prochaine visite */
+const pret=()=>{const i=$('img'),non=()=>{try{localStorage.removeItem('ouv-vu')}catch(e){}fin()},z=setTimeout(non,4000);$$('img').forEach(m=>m.decode&&m.decode().catch(()=>{}));(i&&i.decode?i.decode():Promise.resolve()).then(()=>{clearTimeout(z);go()},()=>{clearTimeout(z);non()})};
 document.hidden?document.addEventListener('visibilitychange',pret,{once:true}):pret()})();
