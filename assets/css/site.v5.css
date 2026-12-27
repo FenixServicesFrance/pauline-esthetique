@@ -292,8 +292,9 @@ p{margin:0 0 1em}
 .avi>*{position:relative}
 
 /* montagnes de la zone */
-.zone-sec{position:relative;padding-bottom:clamp(120px,14vw,190px);overflow:hidden}
-.zone-sec .montagnes{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(90px,12vw,170px);color:#C9D6DE}
+.zone-sec{position:relative;padding-bottom:clamp(250px,24vw,440px);overflow:hidden}
+.zone-sec .montagnes{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(260px,27.1vw,540px);background:url(/assets/img/massif-aube.v1.webp) 30% 100%/cover no-repeat}
+@media(max-width:640px){.zone-sec{padding-bottom:58vw}.zone-sec .montagnes{height:60vw;background-image:url(/assets/img/massif-aube-tel.v1.webp)}}
 
 /* en-têtes de page illustrés */
 .phead{position:relative;overflow:hidden}
